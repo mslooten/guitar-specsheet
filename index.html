@@ -1,937 +1,978 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Guitar setup specification sheet">
-  <title>Guitar Spec Sheet</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg:           #09090e;
-      --surface:      #111118;
-      --surface-2:    #18181f;
-      --border:       #242430;
-      --border-sub:   #1c1c27;
-
-      --purple:       #7c3aed;
-      --purple-mid:   #a78bfa;
-      --purple-light: #c4b5fd;
-      --purple-glow:  rgba(124, 58, 237, 0.14);
-      --purple-glow2: rgba(124, 58, 237, 0.28);
-
-      --text:   #f0eefa;
-      --text-2: #9994b5;
-      --text-3: #5a5672;
-
-      --success: #4ade80;
-
-      --radius:    14px;
-      --radius-sm: 8px;
-      --radius-xs: 5px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
-
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .hidden { display: none !important; }
-
-    /* ── Layout ────────────────────────────────────── */
-    .page {
-      min-height: 100vh;
-      padding: 44px 20px 72px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .page-inner {
-      width: 100%;
-      max-width: 540px;
-    }
-
-    /* ── Brand ─────────────────────────────────────── */
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 48px;
-    }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      background: var(--purple);
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-label {
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    /* ── Form view ─────────────────────────────────── */
-    .form-title {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: 6px;
-    }
-
-    .form-subtitle {
-      font-size: 14px;
-      color: var(--text-2);
-      margin-bottom: 40px;
-    }
-
-    .form-section { margin-bottom: 32px; }
-
-    .section-heading {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--purple-mid);
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-sub);
-      margin-bottom: 16px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field.span-2 { grid-column: 1 / -1; }
-
-    label {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-3);
-      letter-spacing: 0.01em;
-    }
-
-    input[type="text"],
-    input[type="date"],
-    textarea {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 14px;
-      padding: 10px 14px;
-      outline: none;
-      width: 100%;
-      transition: border-color 0.15s, box-shadow 0.15s;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-
-    input[type="date"] { color-scheme: dark; }
-
-    input::placeholder,
-    textarea::placeholder {
-      color: var(--text-3);
-      opacity: 0.65;
-    }
-
-    input:focus,
-    textarea:focus {
-      border-color: var(--purple);
-      box-shadow: 0 0 0 3px var(--purple-glow);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 92px;
-      line-height: 1.65;
-    }
-
-    /* ── Buttons ───────────────────────────────────── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 14px;
-      font-weight: 500;
-      border: none;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      outline: none;
-      transition: background 0.15s, color 0.15s, transform 0.1s;
-      white-space: nowrap;
-      padding: 9px 16px;
-      text-decoration: none;
-    }
-
-    .btn:focus-visible { box-shadow: 0 0 0 3px var(--purple-glow2); }
-
-    .btn-primary {
-      background: var(--purple);
-      color: #fff;
-      font-weight: 600;
-    }
-    .btn-primary:hover  { background: #6d28d9; }
-    .btn-primary:active { background: #5b21b6; transform: scale(0.99); }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text-2);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover { background: var(--border); color: var(--text); }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-3);
-      padding: 9px 10px;
-    }
-    .btn-ghost:hover { background: var(--surface-2); color: var(--text-2); }
-
-    .btn-full {
-      width: 100%;
-      padding: 13px 20px;
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    /* ── Toolbar ───────────────────────────────────── */
-    .toolbar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 20px;
-      position: relative;
-    }
-
-    .toolbar-right {
-      margin-left: auto;
-      display: flex;
-      gap: 8px;
-    }
-
-    .copy-toast {
-      position: absolute;
-      right: 0;
-      bottom: -26px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--success);
-      opacity: 0;
-      transition: opacity 0.25s;
-      pointer-events: none;
-    }
-    .copy-toast.show { opacity: 1; }
-
-    /* ── Spec Card ─────────────────────────────────── */
-    .spec-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow:
-        0 0 0 1px rgba(124, 58, 237, 0.08),
-        0 24px 64px rgba(0, 0, 0, 0.45),
-        0 4px 16px rgba(0, 0, 0, 0.3);
-    }
-
-    /* Card — header bar */
-    .card-head {
-      padding: 16px 26px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .card-head-brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .card-head-icon {
-      width: 26px;
-      height: 26px;
-      background: var(--purple);
-      border-radius: 6px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .card-head-name {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-3);
-    }
-
-    .card-head-date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--text-3);
-    }
-
-    /* Card — identity */
-    .card-identity {
-      padding: 28px 26px 24px;
-      position: relative;
-    }
-
-    .card-identity::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, var(--purple) 0%, var(--surface) 55%);
-      opacity: 0.5;
-    }
-
-    .c-make {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--purple-mid);
-      margin-bottom: 5px;
-    }
-
-    .c-model {
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      color: var(--text);
-      line-height: 1.1;
-      margin-bottom: 16px;
-    }
-
-    .c-serial-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xs);
-      padding: 5px 11px;
-    }
-
-    .c-serial-tag-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-3);
-    }
-
-    .c-serial-tag-value {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-2);
-    }
-
-    /* Card — specs */
-    .card-specs {
-      padding: 22px 26px 24px;
-    }
-
-    .card-section-title {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--text-3);
-      margin-bottom: 18px;
-    }
-
-    .specs-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px 32px;
-    }
-
-    .spec-label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--text-3);
-      margin-bottom: 5px;
-    }
-
-    .spec-value {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 17px;
-      font-weight: 500;
-      color: var(--purple-light);
-      line-height: 1.2;
-    }
-
-    /* Card — divider */
-    .card-divider {
-      height: 1px;
-      background: var(--border-sub);
-      margin: 0 26px;
-    }
-
-    /* Card — notes */
-    .card-notes { padding: 22px 26px; }
-
-    .notes-body {
-      font-size: 14px;
-      color: var(--text-2);
-      line-height: 1.75;
-      white-space: pre-wrap;
-    }
-
-    /* Card — footer */
-    .card-footer {
-      border-top: 1px solid var(--border-sub);
-      padding: 14px 26px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .c-tech {
-      font-size: 12px;
-      color: var(--text-3);
-    }
-
-    .c-tech strong {
-      color: var(--text-2);
-      font-weight: 500;
-    }
-
-    .card-badge {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--text-3);
-    }
-
-    .badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--purple);
-      box-shadow: 0 0 7px var(--purple);
-    }
-
-    /* ── Print ─────────────────────────────────────── */
-    @media print {
-      #form-view        { display: none !important; }
-      .toolbar          { display: none !important; }
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Guitar setup specification sheet" />
+    <title>Guitar Spec Sheet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
       :root {
-        --bg:           #fff;
-        --surface:      #fff;
-        --surface-2:    #f4f4f6;
-        --border:       #dedde6;
-        --border-sub:   #ebebf0;
-        --text:         #111118;
-        --text-2:       #444454;
-        --text-3:       #888898;
-        --purple-mid:   #7c3aed;
-        --purple-light: #5b21b6;
+        --bg: #09090e;
+        --surface: #111118;
+        --surface-2: #18181f;
+        --border: #242430;
+        --border-sub: #1c1c27;
+
+        --purple: #7c3aed;
+        --purple-mid: #a78bfa;
+        --purple-light: #c4b5fd;
+        --purple-glow: rgba(124, 58, 237, 0.14);
+        --purple-glow2: rgba(124, 58, 237, 0.28);
+
+        --text: #f0eefa;
+        --text-2: #9994b5;
+        --text-3: #5a5672;
+
+        --success: #4ade80;
+
+        --radius: 14px;
+        --radius-sm: 8px;
+        --radius-xs: 5px;
       }
 
-      body { background: #fff; }
-
-      .page {
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
         padding: 0;
-        min-height: unset;
-        background: #fff;
       }
 
-      .page-inner { max-width: 100%; }
+      html {
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
+      }
 
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* ── Layout ────────────────────────────────────── */
+      .page {
+        min-height: 100vh;
+        padding: 44px 20px 72px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .page-inner {
+        width: 100%;
+        max-width: 540px;
+      }
+
+      /* ── Brand ─────────────────────────────────────── */
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 48px;
+      }
+
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+        background: var(--purple);
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .brand-label {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      /* ── Form view ─────────────────────────────────── */
+      .form-title {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin-bottom: 6px;
+      }
+
+      .form-subtitle {
+        font-size: 14px;
+        color: var(--text-2);
+        margin-bottom: 40px;
+      }
+
+      .form-section {
+        margin-bottom: 32px;
+      }
+
+      .section-heading {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--purple-mid);
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border-sub);
+        margin-bottom: 16px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .field.span-2 {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-3);
+        letter-spacing: 0.01em;
+      }
+
+      input[type="text"],
+      input[type="date"],
+      textarea {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 14px;
+        padding: 10px 14px;
+        outline: none;
+        width: 100%;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+
+      input[type="date"] {
+        color-scheme: dark;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: var(--text-3);
+        opacity: 0.65;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: var(--purple);
+        box-shadow: 0 0 0 3px var(--purple-glow);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 92px;
+        line-height: 1.65;
+      }
+
+      /* ── Buttons ───────────────────────────────────── */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        border: none;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        outline: none;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          transform 0.1s;
+        white-space: nowrap;
+        padding: 9px 16px;
+        text-decoration: none;
+      }
+
+      .btn:focus-visible {
+        box-shadow: 0 0 0 3px var(--purple-glow2);
+      }
+
+      .btn-primary {
+        background: var(--purple);
+        color: #fff;
+        font-weight: 600;
+      }
+      .btn-primary:hover {
+        background: #6d28d9;
+      }
+      .btn-primary:active {
+        background: #5b21b6;
+        transform: scale(0.99);
+      }
+
+      .btn-secondary {
+        background: var(--surface-2);
+        color: var(--text-2);
+        border: 1px solid var(--border);
+      }
+      .btn-secondary:hover {
+        background: var(--border);
+        color: var(--text);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--text-3);
+        padding: 9px 10px;
+      }
+      .btn-ghost:hover {
+        background: var(--surface-2);
+        color: var(--text-2);
+      }
+
+      .btn-full {
+        width: 100%;
+        padding: 13px 20px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      /* ── Toolbar ───────────────────────────────────── */
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+        position: relative;
+      }
+
+      .toolbar-right {
+        margin-left: auto;
+        display: flex;
+        gap: 8px;
+      }
+
+      .copy-toast {
+        position: absolute;
+        right: 0;
+        bottom: -26px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--success);
+        opacity: 0;
+        transition: opacity 0.25s;
+        pointer-events: none;
+      }
+      .copy-toast.show {
+        opacity: 1;
+      }
+
+      /* ── Spec Card ─────────────────────────────────── */
       .spec-card {
-        border: 1px solid #dedde6;
-        border-radius: 0;
-        box-shadow: none;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow:
+          0 0 0 1px rgba(124, 58, 237, 0.08),
+          0 24px 64px rgba(0, 0, 0, 0.45),
+          0 4px 16px rgba(0, 0, 0, 0.3);
       }
 
-      .card-head { background: #f4f4f6; }
+      /* Card — header bar */
+      .card-head {
+        padding: 16px 26px;
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
 
-      .badge-dot { box-shadow: none; }
-    }
+      .card-head-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
 
-    /* ── Responsive ────────────────────────────────── */
-    @media (max-width: 480px) {
-      .grid-2            { grid-template-columns: 1fr; }
-      .field.span-2      { grid-column: 1; }
-      .specs-grid        { grid-template-columns: 1fr; }
-      .c-model           { font-size: 24px; }
-      .page              { padding: 28px 16px 56px; }
-      .toolbar           { flex-wrap: wrap; }
-      .toolbar-right     { margin-left: 0; }
-    }
-  </style>
-</head>
-<body>
+      .card-head-icon {
+        width: 26px;
+        height: 26px;
+        background: var(--purple);
+        border-radius: 6px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
 
-<!-- ═══════════════════════════════════ FORM VIEW ════ -->
-<div id="form-view" class="page">
-  <div class="page-inner">
+      .card-head-name {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-3);
+      }
 
-    <div class="brand">
-      <div class="brand-icon" aria-hidden="true">
-        <svg width="18" height="15" viewBox="0 0 18 15" fill="none">
-          <line x1="2" y1="1.5"  x2="16" y2="1.5"  stroke="white" stroke-width="1.8" stroke-linecap="round"/>
-          <line x1="2" y1="4.2"  x2="16" y2="4.2"  stroke="white" stroke-width="1.6" stroke-linecap="round"/>
-          <line x1="2" y1="6.9"  x2="16" y2="6.9"  stroke="white" stroke-width="1.4" stroke-linecap="round"/>
-          <line x1="2" y1="9.6"  x2="16" y2="9.6"  stroke="white" stroke-width="1.2" stroke-linecap="round"/>
-          <line x1="2" y1="12.3" x2="16" y2="12.3" stroke="white" stroke-width="1.0" stroke-linecap="round"/>
-          <line x1="2" y1="15"   x2="16" y2="15"   stroke="white" stroke-width="0.8" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <span class="brand-label">Guitar Spec Sheet</span>
-    </div>
+      .card-head-date {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: var(--text-3);
+      }
 
-    <h1 class="form-title">New Spec Sheet</h1>
-    <p class="form-subtitle">Fill in the setup details to generate a shareable card.</p>
+      /* Card — identity */
+      .card-identity {
+        padding: 28px 26px 24px;
+        position: relative;
+      }
 
-    <form id="spec-form" novalidate>
+      .card-identity::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          var(--purple) 0%,
+          var(--surface) 55%
+        );
+        opacity: 0.5;
+      }
 
-      <div class="form-section">
-        <div class="section-heading">Guitar</div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="f-make">Make</label>
-            <input type="text" id="f-make" name="make" placeholder="Fender" autocomplete="off" spellcheck="false">
-          </div>
-          <div class="field">
-            <label for="f-model">Model</label>
-            <input type="text" id="f-model" name="model" placeholder="Telecaster" autocomplete="off" spellcheck="false">
-          </div>
-          <div class="field">
-            <label for="f-serial">Serial (last digits)</label>
-            <input type="text" id="f-serial" name="serial" placeholder="e.g. 4521" autocomplete="off" spellcheck="false">
-          </div>
-        </div>
-      </div>
+      .c-make {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--purple-mid);
+        margin-bottom: 5px;
+      }
 
-      <div class="form-section">
-        <div class="section-heading">Setup</div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="f-tuning">Tuning</label>
-            <input type="text" id="f-tuning" name="tuning" placeholder="E Standard" autocomplete="off" spellcheck="false">
-          </div>
-          <div class="field">
-            <label for="f-gauges">String Gauges</label>
-            <input type="text" id="f-gauges" name="gauges" placeholder="10–46" autocomplete="off" spellcheck="false">
-          </div>
-          <div class="field">
-            <label for="f-relief">Relief</label>
-            <input type="text" id="f-relief" name="relief" placeholder="0.25 mm" autocomplete="off" spellcheck="false">
-          </div>
-          <div class="field">
-            <label for="f-action-bass">Action — Bass side</label>
-            <input type="text" id="f-action-bass" name="action_bass" placeholder="2.0 mm" autocomplete="off" spellcheck="false">
-          </div>
-          <div class="field">
-            <label for="f-action-treble">Action — Treble side</label>
-            <input type="text" id="f-action-treble" name="action_treble" placeholder="1.5 mm" autocomplete="off" spellcheck="false">
-          </div>
-        </div>
-      </div>
+      .c-model {
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        color: var(--text);
+        line-height: 1.1;
+        margin-bottom: 16px;
+      }
 
-      <div class="form-section">
-        <div class="section-heading">Notes</div>
-        <div class="field">
-          <label for="f-notes">Work done / additional notes</label>
-          <textarea id="f-notes" name="notes" placeholder="Frets leveled and crowned. Nut slots cleaned. Intonation set."></textarea>
-        </div>
-      </div>
+      .c-serial-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xs);
+        padding: 5px 11px;
+      }
 
-      <div class="form-section">
-        <div class="section-heading">Technician</div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="f-tech">Name or shop</label>
-            <input type="text" id="f-tech" name="tech" placeholder="Your name" autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="f-date">Service date</label>
-            <input type="date" id="f-date" name="date">
-          </div>
-        </div>
-      </div>
+      .c-serial-tag-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-3);
+      }
 
-      <button type="submit" class="btn btn-primary btn-full">
-        Generate Spec Card
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
+      .c-serial-tag-value {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-2);
+      }
 
-    </form>
-  </div>
-</div>
+      /* Card — specs */
+      .card-specs {
+        padding: 22px 26px 24px;
+      }
 
-<!-- ═══════════════════════════════════ CARD VIEW ════ -->
-<div id="card-view" class="page hidden">
-  <div class="page-inner">
+      .card-section-title {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--text-3);
+        margin-bottom: 18px;
+      }
 
-    <div class="toolbar">
-      <button class="btn btn-ghost" id="btn-edit" aria-label="Edit spec sheet">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Edit
-      </button>
-      <div class="toolbar-right">
-        <button class="btn btn-secondary" id="btn-print">Print / PDF</button>
-        <button class="btn btn-primary" id="btn-copy">Copy link</button>
-      </div>
-      <span class="copy-toast" id="copy-toast" aria-live="polite">Link copied!</span>
-    </div>
+      .specs-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 32px;
+      }
 
-    <div class="spec-card">
+      .spec-label {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--text-3);
+        margin-bottom: 5px;
+      }
 
-      <!-- Header bar -->
-      <div class="card-head">
-        <div class="card-head-brand">
-          <div class="card-head-icon" aria-hidden="true">
-            <svg width="14" height="12" viewBox="0 0 18 15" fill="none">
-              <line x1="2" y1="1.5"  x2="16" y2="1.5"  stroke="white" stroke-width="1.8" stroke-linecap="round"/>
-              <line x1="2" y1="4.2"  x2="16" y2="4.2"  stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-              <line x1="2" y1="6.9"  x2="16" y2="6.9"  stroke="white" stroke-width="1.3" stroke-linecap="round"/>
-              <line x1="2" y1="9.6"  x2="16" y2="9.6"  stroke="white" stroke-width="1.1" stroke-linecap="round"/>
-              <line x1="2" y1="12.3" x2="16" y2="12.3" stroke="white" stroke-width="0.9" stroke-linecap="round"/>
+      .spec-value {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 17px;
+        font-weight: 500;
+        color: var(--purple-light);
+        line-height: 1.2;
+      }
+
+      /* Card — divider */
+      .card-divider {
+        height: 1px;
+        background: var(--border-sub);
+        margin: 0 26px;
+      }
+
+      /* Card — notes */
+      .card-notes {
+        padding: 22px 26px;
+      }
+
+      .notes-body {
+        font-size: 14px;
+        color: var(--text-2);
+        line-height: 1.75;
+        white-space: pre-wrap;
+      }
+
+      /* Card — footer */
+      .card-footer {
+        border-top: 1px solid var(--border-sub);
+        padding: 14px 26px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .c-tech {
+        font-size: 12px;
+        color: var(--text-3);
+      }
+
+      .c-tech strong {
+        color: var(--text-2);
+        font-weight: 500;
+      }
+
+      .card-badge {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--text-3);
+      }
+
+      .badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--purple);
+        box-shadow: 0 0 7px var(--purple);
+      }
+
+      /* ── Print ─────────────────────────────────────── */
+      @media print {
+        #form-view {
+          display: none !important;
+        }
+        .toolbar {
+          display: none !important;
+        }
+
+        :root {
+          --bg: #fff;
+          --surface: #fff;
+          --surface-2: #f4f4f6;
+          --border: #dedde6;
+          --border-sub: #ebebf0;
+          --text: #111118;
+          --text-2: #444454;
+          --text-3: #888898;
+          --purple-mid: #7c3aed;
+          --purple-light: #5b21b6;
+        }
+
+        body {
+          background: #fff;
+        }
+
+        .page {
+          padding: 0;
+          min-height: unset;
+          background: #fff;
+        }
+
+        .page-inner {
+          max-width: 100%;
+        }
+
+        .spec-card {
+          border: 1px solid #dedde6;
+          border-radius: 0;
+          box-shadow: none;
+        }
+
+        .card-head {
+          background: #f4f4f6;
+        }
+
+        .badge-dot {
+          box-shadow: none;
+        }
+      }
+
+      /* ── Responsive ────────────────────────────────── */
+      @media (max-width: 480px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .field.span-2 {
+          grid-column: 1;
+        }
+        .specs-grid {
+          grid-template-columns: 1fr;
+        }
+        .c-model {
+          font-size: 24px;
+        }
+        .page {
+          padding: 28px 16px 56px;
+        }
+        .toolbar {
+          flex-wrap: wrap;
+        }
+        .toolbar-right {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── Empty state ── -->
+    <div id="empty-state" class="page hidden">
+      <div
+        class="page-inner"
+        style="
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding-top: 80px;
+          text-align: center;
+        "
+      >
+        <div class="brand" style="justify-content: center; margin-bottom: 32px">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="18" height="15" viewBox="0 0 18 15" fill="none">
+              <line
+                x1="2"
+                y1="1.5"
+                x2="16"
+                y2="1.5"
+                stroke="white"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <line
+                x1="2"
+                y1="4.2"
+                x2="16"
+                y2="4.2"
+                stroke="white"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+              <line
+                x1="2"
+                y1="6.9"
+                x2="16"
+                y2="6.9"
+                stroke="white"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+              <line
+                x1="2"
+                y1="9.6"
+                x2="16"
+                y2="9.6"
+                stroke="white"
+                stroke-width="1.2"
+                stroke-linecap="round"
+              />
+              <line
+                x1="2"
+                y1="12.3"
+                x2="16"
+                y2="12.3"
+                stroke="white"
+                stroke-width="1.0"
+                stroke-linecap="round"
+              />
+              <line
+                x1="2"
+                y1="15"
+                x2="16"
+                y2="15"
+                stroke="white"
+                stroke-width="0.8"
+                stroke-linecap="round"
+              />
             </svg>
           </div>
-          <span class="card-head-name">Setup Spec Sheet</span>
+          <span class="brand-label">Guitar Spec Sheet</span>
         </div>
-        <span class="card-head-date" id="c-date"></span>
+        <p style="font-size: 15px; color: var(--text-2); margin-bottom: 8px">
+          No spec sheet found.
+        </p>
+        <p style="font-size: 13px; color: var(--text-3)">
+          Open this page with a valid spec card link.
+        </p>
       </div>
-
-      <!-- Identity -->
-      <div class="card-identity">
-        <div class="c-make" id="c-make"></div>
-        <div class="c-model" id="c-model"></div>
-        <div class="c-serial-tag" id="c-serial-tag">
-          <span class="c-serial-tag-label">S/N</span>
-          <span class="c-serial-tag-value" id="c-serial"></span>
-        </div>
-      </div>
-
-      <!-- Specs -->
-      <div class="card-specs">
-        <div class="card-section-title">Specifications</div>
-        <div class="specs-grid">
-          <div class="spec-item" id="si-tuning">
-            <div class="spec-label">Tuning</div>
-            <div class="spec-value" id="c-tuning"></div>
-          </div>
-          <div class="spec-item" id="si-gauges">
-            <div class="spec-label">String Gauges</div>
-            <div class="spec-value" id="c-gauges"></div>
-          </div>
-          <div class="spec-item" id="si-relief">
-            <div class="spec-label">Relief</div>
-            <div class="spec-value" id="c-relief"></div>
-          </div>
-          <div class="spec-item" id="si-action-bass">
-            <div class="spec-label">Action — Bass</div>
-            <div class="spec-value" id="c-action-bass"></div>
-          </div>
-          <div class="spec-item" id="si-action-treble">
-            <div class="spec-label">Action — Treble</div>
-            <div class="spec-value" id="c-action-treble"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Notes -->
-      <div class="card-notes" id="c-notes-section">
-        <div class="card-divider"></div>
-        <div style="padding-top: 22px;">
-          <div class="card-section-title">Notes</div>
-          <div class="notes-body" id="c-notes"></div>
-        </div>
-      </div>
-
-      <!-- Footer -->
-      <div class="card-footer">
-        <span class="c-tech" id="c-tech"></span>
-        <div class="card-badge">
-          <span class="badge-dot"></span>
-          Setup Complete
-        </div>
-      </div>
-
     </div>
-  </div>
-</div>
 
-<script>
-  /* ── DOM refs ── */
-  const formView = document.getElementById('form-view');
-  const cardView = document.getElementById('card-view');
-  const specForm = document.getElementById('spec-form');
+    <!-- ═══════════════════════════════════ CARD VIEW ════ -->
+    <div id="card-view" class="page hidden">
+      <div class="page-inner">
+        <div class="toolbar">
+          <div class="toolbar-right">
+            <button class="btn btn-secondary" id="btn-print">
+              Print / PDF
+            </button>
+            <button class="btn btn-primary" id="btn-copy">Copy link</button>
+          </div>
+          <span class="copy-toast" id="copy-toast" aria-live="polite"
+            >Link copied!</span
+          >
+        </div>
 
-  const btnEdit  = document.getElementById('btn-edit');
-  const btnCopy  = document.getElementById('btn-copy');
-  const btnPrint = document.getElementById('btn-print');
-  const copyToast = document.getElementById('copy-toast');
+        <div class="spec-card">
+          <!-- Header bar -->
+          <div class="card-head">
+            <div class="card-head-brand">
+              <div class="card-head-icon" aria-hidden="true">
+                <svg width="14" height="12" viewBox="0 0 18 15" fill="none">
+                  <line
+                    x1="2"
+                    y1="1.5"
+                    x2="16"
+                    y2="1.5"
+                    stroke="white"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="2"
+                    y1="4.2"
+                    x2="16"
+                    y2="4.2"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="2"
+                    y1="6.9"
+                    x2="16"
+                    y2="6.9"
+                    stroke="white"
+                    stroke-width="1.3"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="2"
+                    y1="9.6"
+                    x2="16"
+                    y2="9.6"
+                    stroke="white"
+                    stroke-width="1.1"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="2"
+                    y1="12.3"
+                    x2="16"
+                    y2="12.3"
+                    stroke="white"
+                    stroke-width="0.9"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <span class="card-head-name">Setup Spec Sheet</span>
+            </div>
+            <span class="card-head-date" id="c-date"></span>
+          </div>
 
-  const cDate          = document.getElementById('c-date');
-  const cMake          = document.getElementById('c-make');
-  const cModel         = document.getElementById('c-model');
-  const cSerial        = document.getElementById('c-serial');
-  const cSerialTag     = document.getElementById('c-serial-tag');
-  const cTuning        = document.getElementById('c-tuning');
-  const cGauges        = document.getElementById('c-gauges');
-  const cRelief        = document.getElementById('c-relief');
-  const cActionBass    = document.getElementById('c-action-bass');
-  const cActionTreble  = document.getElementById('c-action-treble');
-  const cNotes         = document.getElementById('c-notes');
-  const cNotesSection  = document.getElementById('c-notes-section');
-  const cTech          = document.getElementById('c-tech');
+          <!-- Identity -->
+          <div class="card-identity">
+            <div class="c-make" id="c-make"></div>
+            <div class="c-model" id="c-model"></div>
+            <div class="c-serial-tag" id="c-serial-tag">
+              <span class="c-serial-tag-label">S/N</span>
+              <span class="c-serial-tag-value" id="c-serial"></span>
+            </div>
+          </div>
 
-  const siTuning       = document.getElementById('si-tuning');
-  const siGauges       = document.getElementById('si-gauges');
-  const siRelief       = document.getElementById('si-relief');
-  const siActionBass   = document.getElementById('si-action-bass');
-  const siActionTreble = document.getElementById('si-action-treble');
+          <!-- Specs -->
+          <div class="card-specs">
+            <div class="card-section-title">Specifications</div>
+            <div class="specs-grid">
+              <div class="spec-item" id="si-tuning">
+                <div class="spec-label">Tuning</div>
+                <div class="spec-value" id="c-tuning"></div>
+              </div>
+              <div class="spec-item" id="si-gauges">
+                <div class="spec-label">String Gauges</div>
+                <div class="spec-value" id="c-gauges"></div>
+              </div>
+              <div class="spec-item" id="si-relief">
+                <div class="spec-label">Relief</div>
+                <div class="spec-value" id="c-relief"></div>
+              </div>
+              <div class="spec-item" id="si-action-bass">
+                <div class="spec-label">Action — Bass</div>
+                <div class="spec-value" id="c-action-bass"></div>
+              </div>
+              <div class="spec-item" id="si-action-treble">
+                <div class="spec-label">Action — Treble</div>
+                <div class="spec-value" id="c-action-treble"></div>
+              </div>
+            </div>
+          </div>
 
-  /* ── Helpers ── */
-  function escapeHTML(str) {
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+          <!-- Notes -->
+          <div class="card-notes" id="c-notes-section">
+            <div class="card-divider"></div>
+            <div style="padding-top: 22px">
+              <div class="card-section-title">Notes</div>
+              <div class="notes-body" id="c-notes"></div>
+            </div>
+          </div>
 
-  function formatDate(iso) {
-    if (!iso) return '';
-    const parts = iso.split('-');
-    if (parts.length !== 3) return iso;
-    const months = ['Jan','Feb','Mar','Apr','May','Jun',
-                    'Jul','Aug','Sep','Oct','Nov','Dec'];
-    const d = parseInt(parts[2], 10);
-    const m = parseInt(parts[1], 10) - 1;
-    const y = parts[0];
-    return `${d} ${months[m]} ${y}`;
-  }
+          <!-- Footer -->
+          <div class="card-footer">
+            <span class="c-tech" id="c-tech"></span>
+            <div class="card-badge">
+              <span class="badge-dot"></span>
+              Setup Complete
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-  function setSpec(wrapEl, valueEl, value) {
-    if (value && value.trim()) {
-      valueEl.textContent = value.trim();
-      wrapEl.classList.remove('hidden');
-    } else {
-      wrapEl.classList.add('hidden');
-    }
-  }
+    <script>
+      /* ── DOM refs ── */
+      const cardView = document.getElementById("card-view");
+      const btnCopy = document.getElementById("btn-copy");
+      const btnPrint = document.getElementById("btn-print");
+      const copyToast = document.getElementById("copy-toast");
 
-  function paramsToData(params) {
-    return {
-      make:         params.get('make')          || '',
-      model:        params.get('model')         || '',
-      serial:       params.get('serial')        || '',
-      tuning:       params.get('tuning')        || '',
-      gauges:       params.get('gauges')        || '',
-      relief:       params.get('relief')        || '',
-      action_bass:  params.get('action_bass')   || '',
-      action_treble:params.get('action_treble') || '',
-      notes:        params.get('notes')         || '',
-      tech:         params.get('tech')          || '',
-      date:         params.get('date')          || '',
-    };
-  }
+      const cDate = document.getElementById("c-date");
+      const cMake = document.getElementById("c-make");
+      const cModel = document.getElementById("c-model");
+      const cSerial = document.getElementById("c-serial");
+      const cSerialTag = document.getElementById("c-serial-tag");
+      const cTuning = document.getElementById("c-tuning");
+      const cGauges = document.getElementById("c-gauges");
+      const cRelief = document.getElementById("c-relief");
+      const cActionBass = document.getElementById("c-action-bass");
+      const cActionTreble = document.getElementById("c-action-treble");
+      const cNotes = document.getElementById("c-notes");
+      const cNotesSection = document.getElementById("c-notes-section");
+      const cTech = document.getElementById("c-tech");
 
-  /* ── Populate card ── */
-  function populateCard(data) {
-    // Header date
-    const dateStr = formatDate(data.date);
-    cDate.textContent = dateStr;
-    cDate.classList.toggle('hidden', !dateStr);
+      const siTuning = document.getElementById("si-tuning");
+      const siGauges = document.getElementById("si-gauges");
+      const siRelief = document.getElementById("si-relief");
+      const siActionBass = document.getElementById("si-action-bass");
+      const siActionTreble = document.getElementById("si-action-treble");
 
-    // Identity
-    cMake.textContent  = data.make  || '';
-    cModel.textContent = data.model || '';
-
-    if (data.serial && data.serial.trim()) {
-      cSerial.textContent = '\u00B7\u00B7\u00B7' + data.serial.trim();
-      cSerialTag.classList.remove('hidden');
-    } else {
-      cSerialTag.classList.add('hidden');
-    }
-
-    // Specs
-    setSpec(siTuning,       cTuning,       data.tuning);
-    setSpec(siGauges,       cGauges,       data.gauges);
-    setSpec(siRelief,       cRelief,       data.relief);
-    setSpec(siActionBass,   cActionBass,   data.action_bass);
-    setSpec(siActionTreble, cActionTreble, data.action_treble);
-
-    // Notes
-    if (data.notes && data.notes.trim()) {
-      cNotes.textContent = data.notes.trim();
-      cNotesSection.classList.remove('hidden');
-    } else {
-      cNotesSection.classList.add('hidden');
-    }
-
-    // Footer — tech
-    if (data.tech && data.tech.trim()) {
-      cTech.innerHTML = 'Serviced by <strong>' + escapeHTML(data.tech.trim()) + '</strong>';
-    } else {
-      cTech.textContent = '';
-    }
-
-    // Page title
-    const title = [data.make, data.model].filter(Boolean).join(' ');
-    document.title = title ? title + ' \u2014 Spec Sheet' : 'Guitar Spec Sheet';
-  }
-
-  /* ── Show/hide views ── */
-  function showCard(data) {
-    populateCard(data);
-    formView.classList.add('hidden');
-    cardView.classList.remove('hidden');
-  }
-
-  function showForm(data) {
-    const fMake          = document.getElementById('f-make');
-    const fModel         = document.getElementById('f-model');
-    const fSerial        = document.getElementById('f-serial');
-    const fTuning        = document.getElementById('f-tuning');
-    const fGauges        = document.getElementById('f-gauges');
-    const fRelief        = document.getElementById('f-relief');
-    const fActionBass    = document.getElementById('f-action-bass');
-    const fActionTreble  = document.getElementById('f-action-treble');
-    const fNotes         = document.getElementById('f-notes');
-    const fTech          = document.getElementById('f-tech');
-    const fDate          = document.getElementById('f-date');
-
-    fMake.value         = data ? (data.make          || '') : '';
-    fModel.value        = data ? (data.model         || '') : '';
-    fSerial.value       = data ? (data.serial        || '') : '';
-    fTuning.value       = data ? (data.tuning        || '') : '';
-    fGauges.value       = data ? (data.gauges        || '') : '';
-    fRelief.value       = data ? (data.relief        || '') : '';
-    fActionBass.value   = data ? (data.action_bass   || '') : '';
-    fActionTreble.value = data ? (data.action_treble || '') : '';
-    fNotes.value        = data ? (data.notes         || '') : '';
-    fTech.value         = data ? (data.tech          || '') : '';
-
-    if (data && data.date) {
-      fDate.value = data.date;
-    } else {
-      // Default to today when creating a new sheet
-      try {
-        fDate.value = new Date().toISOString().split('T')[0];
-      } catch (_) { /* ignore */ }
-    }
-
-    cardView.classList.add('hidden');
-    formView.classList.remove('hidden');
-    document.title = 'Guitar Spec Sheet';
-  }
-
-  /* ── Init ── */
-  (function init() {
-    const params = new URLSearchParams(window.location.search);
-    if (params.has('make') || params.has('model')) {
-      showCard(paramsToData(params));
-    } else {
-      showForm(null);
-    }
-  })();
-
-  /* ── Form submit ── */
-  specForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    const fd = new FormData(specForm);
-    const params = new URLSearchParams();
-    for (const [key, val] of fd.entries()) {
-      if (val && val.toString().trim()) {
-        params.set(key, val.toString().trim());
+      /* ── Helpers ── */
+      function escapeHTML(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
-    }
-    const newURL = window.location.pathname + '?' + params.toString();
-    window.history.pushState({}, '', newURL);
-    showCard(paramsToData(params));
-  });
 
-  /* ── Edit button ── */
-  btnEdit.addEventListener('click', function () {
-    const params = new URLSearchParams(window.location.search);
-    const hasData = params.has('make') || params.has('model');
-    showForm(hasData ? paramsToData(params) : null);
-  });
+      function formatDate(iso) {
+        if (!iso) return "";
+        const parts = iso.split("-");
+        if (parts.length !== 3) return iso;
+        const months = [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec",
+        ];
+        const d = parseInt(parts[2], 10);
+        const m = parseInt(parts[1], 10) - 1;
+        const y = parts[0];
+        return `${d} ${months[m]} ${y}`;
+      }
 
-  /* ── Copy link ── */
-  btnCopy.addEventListener('click', async function () {
-    const url = window.location.href;
-    let copied = false;
-    try {
-      await navigator.clipboard.writeText(url);
-      copied = true;
-    } catch (_) {
-      // Fallback for browsers that restrict clipboard access
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = url;
-        ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        copied = document.execCommand('copy');
-        ta.remove();
-      } catch (_) { /* unable to copy */ }
-    }
-    if (copied) {
-      copyToast.classList.add('show');
-      setTimeout(() => copyToast.classList.remove('show'), 2400);
-    }
-  });
+      function setSpec(wrapEl, valueEl, value) {
+        if (value && value.trim()) {
+          valueEl.textContent = value.trim();
+          wrapEl.classList.remove("hidden");
+        } else {
+          wrapEl.classList.add("hidden");
+        }
+      }
 
-  /* ── Print ── */
-  btnPrint.addEventListener('click', function () {
-    window.print();
-  });
-</script>
+      function decodeData(str) {
+        try {
+          const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+          const json = decodeURIComponent(escape(atob(b64)));
+          return JSON.parse(json);
+        } catch (_) {
+          return null;
+        }
+      }
 
-</body>
+      /* ── Populate card ── */
+      function populateCard(data) {
+        // Header date
+        const dateStr = formatDate(data.date);
+        cDate.textContent = dateStr;
+        cDate.classList.toggle("hidden", !dateStr);
+
+        // Identity
+        cMake.textContent = data.make || "";
+        cModel.textContent = data.model || "";
+
+        if (data.serial && data.serial.trim()) {
+          cSerial.textContent = "\u00B7\u00B7\u00B7" + data.serial.trim();
+          cSerialTag.classList.remove("hidden");
+        } else {
+          cSerialTag.classList.add("hidden");
+        }
+
+        // Specs
+        setSpec(siTuning, cTuning, data.tuning);
+        setSpec(siGauges, cGauges, data.gauges);
+        setSpec(siRelief, cRelief, data.relief);
+        setSpec(siActionBass, cActionBass, data.action_bass);
+        setSpec(siActionTreble, cActionTreble, data.action_treble);
+
+        // Notes
+        if (data.notes && data.notes.trim()) {
+          cNotes.textContent = data.notes.trim();
+          cNotesSection.classList.remove("hidden");
+        } else {
+          cNotesSection.classList.add("hidden");
+        }
+
+        // Footer — tech
+        if (data.tech && data.tech.trim()) {
+          cTech.innerHTML =
+            "Serviced by <strong>" + escapeHTML(data.tech.trim()) + "</strong>";
+        } else {
+          cTech.textContent = "";
+        }
+
+        // Page title
+        const title = [data.make, data.model].filter(Boolean).join(" ");
+        document.title = title
+          ? title + " \u2014 Spec Sheet"
+          : "Guitar Spec Sheet";
+      }
+
+      /* ── Show/hide views ── */
+      function showCard(data) {
+        populateCard(data);
+        cardView.classList.remove("hidden");
+      }
+
+      /* ── Init ── */
+      (function init() {
+        const d = new URLSearchParams(window.location.search).get("d");
+        if (d) {
+          const data = decodeData(d);
+          if (data) {
+            showCard(data);
+            return;
+          }
+        }
+        document.getElementById("empty-state").classList.remove("hidden");
+      })();
+
+      /* ── Copy link ── */
+      btnCopy.addEventListener("click", async function () {
+        const url = window.location.href;
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(url);
+          copied = true;
+        } catch (_) {
+          // Fallback for browsers that restrict clipboard access
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = url;
+            ta.style.cssText =
+              "position:fixed;top:-9999px;left:-9999px;opacity:0";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            copied = document.execCommand("copy");
+            ta.remove();
+          } catch (_) {
+            /* unable to copy */
+          }
+        }
+        if (copied) {
+          copyToast.classList.add("show");
+          setTimeout(() => copyToast.classList.remove("show"), 2400);
+        }
+      });
+
+      /* ── Print ── */
+      btnPrint.addEventListener("click", function () {
+        window.print();
+      });
+    </script>
+  </body>
 </html>

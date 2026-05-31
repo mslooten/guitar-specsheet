@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spec Builder — Guitar Spec Sheet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #09090e;
+        --surface: #111118;
+        --surface-2: #18181f;
+        --border: #242430;
+        --border-sub: #1c1c27;
+        --purple: #7c3aed;
+        --purple-mid: #a78bfa;
+        --purple-light: #c4b5fd;
+        --purple-glow: rgba(124, 58, 237, 0.14);
+        --purple-glow2: rgba(124, 58, 237, 0.28);
+        --text: #f0eefa;
+        --text-2: #9994b5;
+        --text-3: #5a5672;
+        --success: #4ade80;
+        --radius: 14px;
+        --radius-sm: 8px;
+        --radius-xs: 5px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ── Layout ── */
+      .page {
+        min-height: 100vh;
+        padding: 44px 20px 72px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .page-inner {
+        width: 100%;
+        max-width: 540px;
+      }
+
+      /* ── Brand ── */
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 32px;
+      }
+
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+        background: var(--purple);
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .brand-label {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-sub {
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--text-3);
+      }
+
+      /* ── Site URL config ── */
+      .config-block {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 14px 16px;
+        margin-bottom: 40px;
+      }
+
+      .config-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--text-3);
+        margin-bottom: 8px;
+      }
+
+      .config-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .config-saved {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--success);
+        opacity: 0;
+        transition: opacity 0.25s;
+        white-space: nowrap;
+      }
+
+      .config-saved.show {
+        opacity: 1;
+      }
+
+      /* ── Form ── */
+      .form-title {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin-bottom: 6px;
+      }
+
+      .form-subtitle {
+        font-size: 14px;
+        color: var(--text-2);
+        margin-bottom: 40px;
+      }
+
+      .form-section {
+        margin-bottom: 32px;
+      }
+
+      .section-heading {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--purple-mid);
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border-sub);
+        margin-bottom: 16px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-3);
+        letter-spacing: 0.01em;
+      }
+
+      input[type="text"],
+      input[type="date"],
+      input[type="url"],
+      textarea {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 14px;
+        padding: 10px 14px;
+        outline: none;
+        width: 100%;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+
+      #site-url {
+        flex: 1;
+        min-width: 0;
+      }
+
+      input[type="date"] {
+        color-scheme: dark;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: var(--text-3);
+        opacity: 0.65;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: var(--purple);
+        box-shadow: 0 0 0 3px var(--purple-glow);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 92px;
+        line-height: 1.65;
+      }
+
+      /* ── Buttons ── */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        border: none;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        outline: none;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          transform 0.1s;
+        white-space: nowrap;
+        padding: 9px 16px;
+        text-decoration: none;
+      }
+
+      .btn:focus-visible {
+        box-shadow: 0 0 0 3px var(--purple-glow2);
+      }
+
+      .btn-primary {
+        background: var(--purple);
+        color: #fff;
+        font-weight: 600;
+      }
+      .btn-primary:hover {
+        background: #6d28d9;
+      }
+      .btn-primary:active {
+        background: #5b21b6;
+        transform: scale(0.99);
+      }
+
+      .btn-full {
+        width: 100%;
+        padding: 13px 20px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      /* ── Result panel ── */
+      .result-panel {
+        margin-top: 20px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 18px;
+        display: none;
+      }
+
+      .result-panel.show {
+        display: block;
+      }
+
+      .result-heading {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--success);
+        margin-bottom: 12px;
+      }
+
+      .result-url-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .result-url-input {
+        flex: 1;
+        min-width: 0;
+        font-family: "JetBrains Mono", monospace !important;
+        font-size: 12px !important;
+        color: var(--text-2) !important;
+        cursor: text;
+      }
+
+      .result-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .copy-done {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--success);
+        opacity: 0;
+        transition: opacity 0.25s;
+      }
+
+      .copy-done.show {
+        opacity: 1;
+      }
+
+      .preview-link {
+        font-size: 13px;
+        color: var(--purple-mid);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .preview-link:hover {
+        color: var(--purple-light);
+        text-decoration: underline;
+      }
+
+      /* ── Responsive ── */
+      @media (max-width: 480px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .page {
+          padding: 28px 16px 56px;
+        }
+        .result-url-row {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="page-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="18" height="15" viewBox="0 0 18 15" fill="none">
+              <line
+                x1="2"
+                y1="1.5"
+                x2="16"
+                y2="1.5"
+                stroke="white"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <line
+                x1="2"
+                y1="4.2"
+                x2="16"
+                y2="4.2"
+                stroke="white"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+              <line
+                x1="2"
+                y1="6.9"
+                x2="16"
+                y2="6.9"
+                stroke="white"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+              <line
+                x1="2"
+                y1="9.6"
+                x2="16"
+                y2="9.6"
+                stroke="white"
+                stroke-width="1.2"
+                stroke-linecap="round"
+              />
+              <line
+                x1="2"
+                y1="12.3"
+                x2="16"
+                y2="12.3"
+                stroke="white"
+                stroke-width="1.0"
+                stroke-linecap="round"
+              />
+              <line
+                x1="2"
+                y1="15"
+                x2="16"
+                y2="15"
+                stroke="white"
+                stroke-width="0.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <span class="brand-label"
+            >Guitar Spec Sheet <span class="brand-sub">— Builder</span></span
+          >
+        </div>
+
+        <!-- Published site URL (saved to localStorage) -->
+        <div class="config-block">
+          <div class="config-label">Published Site URL</div>
+          <div class="config-row">
+            <input
+              type="url"
+              id="site-url"
+              placeholder="https://yourusername.github.io/guitar-specsheet/"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <span class="config-saved" id="url-saved">Saved</span>
+          </div>
+        </div>
+
+        <h1 class="form-title">New Spec Sheet</h1>
+        <p class="form-subtitle">
+          Fill in the setup details, then generate a shareable link.
+        </p>
+
+        <form id="spec-form" novalidate>
+          <div class="form-section">
+            <div class="section-heading">Guitar</div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-make">Make</label>
+                <input
+                  type="text"
+                  id="f-make"
+                  name="make"
+                  placeholder="Fender"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+              <div class="field">
+                <label for="f-model">Model</label>
+                <input
+                  type="text"
+                  id="f-model"
+                  name="model"
+                  placeholder="Telecaster"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+              <div class="field">
+                <label for="f-serial">Serial (last digits)</label>
+                <input
+                  type="text"
+                  id="f-serial"
+                  name="serial"
+                  placeholder="e.g. 4521"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-heading">Setup</div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-tuning">Tuning</label>
+                <input
+                  type="text"
+                  id="f-tuning"
+                  name="tuning"
+                  placeholder="E Standard"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+              <div class="field">
+                <label for="f-gauges">String Gauges</label>
+                <input
+                  type="text"
+                  id="f-gauges"
+                  name="gauges"
+                  placeholder="10–46"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+              <div class="field">
+                <label for="f-relief">Relief</label>
+                <input
+                  type="text"
+                  id="f-relief"
+                  name="relief"
+                  placeholder="0.25 mm"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+              <div class="field">
+                <label for="f-action-bass">Action — Bass side</label>
+                <input
+                  type="text"
+                  id="f-action-bass"
+                  name="action_bass"
+                  placeholder="2.0 mm"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+              <div class="field">
+                <label for="f-action-treble">Action — Treble side</label>
+                <input
+                  type="text"
+                  id="f-action-treble"
+                  name="action_treble"
+                  placeholder="1.5 mm"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-heading">Notes</div>
+            <div class="field">
+              <label for="f-notes">Work done / additional notes</label>
+              <textarea
+                id="f-notes"
+                name="notes"
+                placeholder="Frets leveled and crowned. Nut slots cleaned. Intonation set."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-heading">Technician</div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-tech">Name or shop</label>
+                <input
+                  type="text"
+                  id="f-tech"
+                  name="tech"
+                  placeholder="Your name"
+                  autocomplete="name"
+                />
+              </div>
+              <div class="field">
+                <label for="f-date">Service date</label>
+                <input type="date" id="f-date" name="date" />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Generate Link
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M3 8h10M9 4l4 4-4 4"
+                stroke="white"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </form>
+
+        <!-- Result panel (shown after generate) -->
+        <div class="result-panel" id="result-panel">
+          <div class="result-heading">Link generated</div>
+          <div class="result-url-row">
+            <input
+              type="text"
+              class="result-url-input"
+              id="result-url"
+              readonly
+            />
+            <button class="btn btn-primary" id="btn-copy">Copy</button>
+          </div>
+          <div class="result-actions">
+            <a
+              class="preview-link"
+              id="btn-preview"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open preview
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M1 11L10 2M10 2H4M10 2v6"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <span class="copy-done" id="copy-done">Copied!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const LS_SITE_URL = "gsb_site_url";
+      const LS_TECH = "gsb_tech";
+
+      function encodeData(obj) {
+        const json = JSON.stringify(obj);
+        const b64 = btoa(unescape(encodeURIComponent(json)));
+        return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
+      }
+
+      /* ── Restore saved values ── */
+      const siteUrlInput = document.getElementById("site-url");
+      const fTech = document.getElementById("f-tech");
+      const fDate = document.getElementById("f-date");
+
+      siteUrlInput.value = localStorage.getItem(LS_SITE_URL) || "";
+      fTech.value = localStorage.getItem(LS_TECH) || "";
+      try {
+        fDate.value = new Date().toISOString().split("T")[0];
+      } catch (_) {}
+
+      /* ── Persist site URL on change ── */
+      const urlSavedEl = document.getElementById("url-saved");
+      let saveTimer;
+      siteUrlInput.addEventListener("input", function () {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(function () {
+          localStorage.setItem(LS_SITE_URL, siteUrlInput.value.trim());
+          urlSavedEl.classList.add("show");
+          setTimeout(() => urlSavedEl.classList.remove("show"), 1500);
+        }, 600);
+      });
+
+      /* ── Persist tech name on change ── */
+      fTech.addEventListener("change", function () {
+        if (fTech.value.trim()) {
+          localStorage.setItem(LS_TECH, fTech.value.trim());
+        }
+      });
+
+      /* ── Form submit → generate link ── */
+      const resultPanel = document.getElementById("result-panel");
+      const resultUrlInput = document.getElementById("result-url");
+      const btnPreview = document.getElementById("btn-preview");
+
+      document
+        .getElementById("spec-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const raw = siteUrlInput.value.trim().replace(/[?#].*$/, "");
+          if (!raw) {
+            siteUrlInput.focus();
+            siteUrlInput.style.boxShadow = "0 0 0 3px var(--purple-glow2)";
+            siteUrlInput.style.borderColor = "var(--purple)";
+            setTimeout(() => {
+              siteUrlInput.style.boxShadow = "";
+              siteUrlInput.style.borderColor = "";
+            }, 2000);
+            return;
+          }
+
+          const base = raw.endsWith("/") ? raw : raw + "/";
+          const fd = new FormData(e.target);
+          const data = {};
+          for (const [key, val] of fd.entries()) {
+            if (val && val.toString().trim()) {
+              data[key] = val.toString().trim();
+            }
+          }
+
+          const url = base + "?d=" + encodeData(data);
+          resultUrlInput.value = url;
+          btnPreview.href = url;
+          resultPanel.classList.add("show");
+          resultUrlInput.select();
+          resultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+
+      /* ── Copy link ── */
+      const copyDoneEl = document.getElementById("copy-done");
+
+      document
+        .getElementById("btn-copy")
+        .addEventListener("click", async function () {
+          const url = resultUrlInput.value;
+          let copied = false;
+          try {
+            await navigator.clipboard.writeText(url);
+            copied = true;
+          } catch (_) {
+            try {
+              resultUrlInput.select();
+              copied = document.execCommand("copy");
+            } catch (_) {
+              /* unable to copy */
+            }
+          }
+          if (copied) {
+            copyDoneEl.classList.add("show");
+            setTimeout(() => copyDoneEl.classList.remove("show"), 2000);
+          }
+        });
+    </script>
+  </body>
+</html>
